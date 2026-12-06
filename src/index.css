@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, monospace;
+  --color-ink: #111111;
+  --color-ink2: #3d3d3d;
+  --color-mute: #6a6a6a;
+  --color-mute2: #8a8a8a;
+  --color-line: #e7e7e7;
+  --color-line2: #ececec;
+  --color-fog: #f7f7f5;
+  --color-ember: #d23a17;
+  --color-ember2: #b9391a;
+}
+
+html { background: #fff; color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); overflow-x: hidden; }
+::selection { background: #f6d3c8; }
+.tnum { font-variant-numeric: tabular-nums; }
+.display { font-family: var(--font-display); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.rise { animation: rise 1s cubic-bezier(.22,1,.36,1) both; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.marquee:hover .track { animation-play-state: paused; }
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .caret { animation: none !important; }
+  .track { animation: none !important; }
+}
